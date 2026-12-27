@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistan YouTube AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033}
+header{background:#064e3b;color:white;text-align:center;padding:25px 15px}
+header h1{font-size:24px;margin:0 0 8px}
+header p{margin:0;color:#d1fae5}
+main{max-width:650px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 3px 15px #00000012}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px;font-size:15px;font-weight:bold;cursor:pointer}
+.generate{width:100%;background:#087f5b;color:white;margin-top:20px}
+.result{background:#f8fafc;border:1px solid #dbe4ee;padding:13px;border-radius:10px;margin-top:15px;overflow-wrap:anywhere}
+.result h3{margin:0 0 10px;color:#065f46}
+.copy{background:#e0f2fe;color:#075985;margin-top:9px}
+footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🇵🇰 Pakistan YouTube AI Studio</h1>
+<p>Create YouTube Titles, Descriptions & Tags</p>
+</header>
+<main>
+<div class="card">
+<label>Video Topic</label>
+<input id="topic" placeholder="Enter your video topic">
+
+<label>Video Details</label>
+<textarea id="details" placeholder="Write a few details about your video"></textarea>
+
+<label>Keywords</label>
+<input id="keywords" placeholder="Enter keywords separated by commas">
+
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>Roman Urdu</option>
+<option>Urdu</option>
+</select>
+
+<label>Video Type</label>
+<select id="type">
+<option>YouTube Shorts</option>
+<option>Regular Video</option>
+</select>
+
+<button class="generate" onclick="generate()">✨ Generate YouTube SEO</button>
+
+<div id="output"></div>
+</div>
+</main>
+<footer>Pakistan YouTube AI Studio</footer>
+
+<script>
+function generate(){
+const topic=document.getElementById('topic').value.trim();
+const details=document.getElementById('details').value.trim();
+const keywords=document.getElementById('keywords').value.trim();
+const lang=document.getElementById('language').value;
+const type=document.getElementById('type').value;
+if(!topic){alert('Please enter your video topic');return;}
+
+let title,description,tags,hashtags;
+if(lang==='Roman Urdu'){
+title=topic+' | Zabardast Video';
+description='Assalam o Alaikum dosto!\\n\\nIs video mein hum '+topic+' ke bare mein baat karenge.\\n'+details+'\\n\\nVideo pasand aaye to Like, Share aur Subscribe zaroor karein!';
+}else if(lang==='Urdu'){
+title=topic+' | بہترین ویڈیو';
+description='السلام علیکم دوستو!\\n\\nاس ویڈیو میں ہم '+topic+' کے بارے میں بات کریں گے۔\\n'+details+'\\n\\nویڈیو پسند آئے تو لائک، شیئر اور سبسکرائب ضرور کریں۔';
+}else{
+title=topic+' | Amazing Video';
+description='Welcome to our channel! In this video, we explore '+topic+'.\\n'+details+'\\n\\nIf you enjoy this video, please Like, Share and Subscribe!';
+}
+if(type==='YouTube Shorts') title+=' #Shorts';
+tags=(keywords?keywords+', ':'')+topic+', YouTube, Pakistan, viral video, trending';
+hashtags='#'+topic.replace(/[^a-zA-Z0-9]/g,'')+' #YouTube #Pakistan #Shorts';
+
+function block(name,value,id){
+return `<div class="result"><h3>${name}</h3><div id="${id}"></div><button class="copy" onclick="copyText('${id}')">📋 Copy ${name}</button></div>`;
+}
+document.getElementById('output').innerHTML=
+block('Title',title,'title')+
+block('Description',description,'description')+
+block('Tags',tags,'tags')+
+block('Hashtags',hashtags,'hashtags');
+document.getElementById('title').textContent=title;
+document.getElementById('description').textContent=description;
+document.getElementById('tags').textContent=tags;
+document.getElementById('hashtags').textContent=hashtags;
+}
+function copyText(id){
+const text=document.getElementById(id).textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Copied!')).catch(()=>alert(text));}
+else{alert(text);}
+}
+</script>
+</body>
+</html>
